@@ -2,17 +2,18 @@
 
 namespace App\Contracts;
 
-use App\Domain\Shift\Shift;
+use App\Domain\Shift\Shift as DomainShift;
+use App\Models\Shift;
 
 interface ShiftRepositoryInterface
 {
     public function index();
 
-    public function create(Shift $shift): Shift;
+    public function create(DomainShift $shift): Shift;
 
-    public function update();
+    public function update(DomainShift $shift);
 
-    public function findById(Shift $shift): Shift;
+    public function findById(int $id): Shift;
 
     public function delete(int $id);
 }

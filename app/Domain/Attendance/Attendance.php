@@ -31,12 +31,14 @@ class Attendance
         ?int $id,
         int $employeeId,
         Shift $shift,
-        Carbon $checkIn
+        Carbon $checkIn,
+        ?Carbon $checkOut
     ) {
         $this->id = $id;
         $this->employeeId = $employeeId;
         $this->shift = $shift;
         $this->checkIn = $checkIn;
+        $this->checkOut = $checkOut;
     }
 
     public function getId(): ?int
@@ -78,7 +80,7 @@ class Attendance
 
     public function isEarlyLeave(): bool
     {
-        if (! $this->checkOut) {
+        if (!$this->checkOut) {
             return false;
         }
 
@@ -108,7 +110,7 @@ class Attendance
 
     public function workedHours(): float
     {
-        if (! $this->checkOut) {
+        if (!$this->checkOut) {
             return 0;
         }
         $total = $this->checkOut->diffInMinutes($this->checkIn);

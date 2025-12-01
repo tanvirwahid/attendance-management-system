@@ -9,7 +9,9 @@ use App\Services\EmployeeService;
 
 class EmployeeController extends Controller
 {
-    public function __construct(private readonly EmployeeService $service) {}
+    public function __construct(private readonly EmployeeService $service)
+    {
+    }
 
     public function index()
     {

@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -17,10 +16,11 @@ return new class extends Migration
             $table->foreignId('shift_id')->constrained('shifts')->onDelete('cascade');
 
             $table->dateTime('check_in');
-            $table->dateTime('check_out');
+            $table->dateTime('check_out')->nullable();
             $table->dateTime('break_in')->nullable();
             $table->dateTime('break_out')->nullable();
 
+            $table->unique(['employee_id', 'shift_id']);
             $table->timestamps();
             $table->softDeletes();
         });
